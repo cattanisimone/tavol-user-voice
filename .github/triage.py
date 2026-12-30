@@ -101,6 +101,7 @@ def triage(event):
 def summary():
     # Keep the dashboard out of git history and restrict workflow writes to Issues.
     counts = dict.fromkeys(LABELS, 0)
+    lanes = {label: [] for label in STATUS}
     total = votes = 0
     page = 1
     while True:
@@ -109,7 +110,10 @@ def summary():
             if "pull_request" in issue:
                 continue
             total += 1
-            votes += issue.get("reactions", {}).get("+1", 0)
+            support = int(issue.get("reactions", {}).get("+1", 0))
+            votes += support
+            for status in lanes.keys() & {label["name"] for label in issue["labels"]}:
+                lanes[status].append((support, int(issue["number"])))
             for label in issue["labels"]:
                 if label["name"] in counts:
                     counts[label["name"]] += 1
@@ -117,12 +121,36 @@ def summary():
             break
         page += 1
     root = "https://github.com/" + REPO
+    def queue(name, title):
+        q = quote(f'is:issue is:open label:"{name}" sort:reactions-+1-desc', safe="")
+        return f"[{title}]({root}/issues?q={q})"
+
+    def card(support, number):
+        return f"[#{number}]({root}/issues/{number}) · {support} 👍"
+
     lines = ["# Tavol · Feedback", f"**{total} open** · {votes} 👍 on opening posts · [Dashboard]({root}/blob/main/DASHBOARD.md)",
-             "", "| Open queue | Issues |", "| --- | ---: |"]
+             "", "## Open work", "", "Up to five threads per status, ordered by votes. Select a heading to see all.", ""]
+    active = [name for name in STATUS if name not in FINAL]
+    lines.append("| " + " | ".join(queue(name, name[8:].capitalize() + f" ({counts[name]})") for name in active) + " |")
+    lines.append("|" + " --- |" * len(active))
+    for lane in lanes.values():
+        lane.sort(key=lambda row: (-row[0], row[1]))
+    for i in range(min(5, max(1, max(len(lanes[name]) for name in active)))):
+        lines.append("| " + " | ".join(card(*lanes[name][i]) if i < len(lanes[name]) else "—" for name in active) + " |")
+
+    lines.extend(["", "## Recently updated closed threads", ""])
+    recent = api("/issues?state=closed&sort=updated&direction=desc&per_page=30")
+    for name in STATUS:
+        if name in FINAL:
+            q = quote(f'is:issue is:closed label:"{name}" sort:updated-desc', safe="")
+            cards = [card(int(row.get("reactions", {}).get("+1", 0)), int(row["number"]))
+                     for row in recent if "pull_request" not in row and name in {l["name"] for l in row["labels"]}]
+            lines.append(f"- [{name[8:].capitalize()}]({root}/issues?q={q})" + (" " + "  /  ".join(cards[:5]) if cards else ""))
+
+    lines.extend(["", "## Open reports", "", "| Queue | Issues |", "| --- | ---: |"])
     for name, count in counts.items():
-        if count or name in {"idea", "feedback", "bug"} or name in STATUS.keys() - FINAL:
-            q = quote(f'is:issue is:open label:"{name}" sort:reactions-+1-desc', safe="")
-            lines.append(f"| [{name}]({root}/issues?q={q}) | {count} |")
+        if name in {"idea", "feedback", "bug"} or (count and name not in active):
+            lines.append(f"| {queue(name, name)} | {count} |")
     Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text("\n".join(lines) + "\n")
 
 

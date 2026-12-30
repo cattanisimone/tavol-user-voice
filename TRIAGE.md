@@ -12,4 +12,4 @@ Use the [dashboard](DASHBOARD.md) to review new threads in order of arrival. Che
 
 The [workflow](.github/workflows/triage.yml) manages [labels](https://github.com/cattanisimone/tavol-user-voice/labels) on setup or manual refresh. Forms supply the type. The workflow recognizes only listed area and database choices on submission. Later edits can be classified manually.
 
-Apply the desired status without first removing the old one. The workflow removes other status labels, keeps unrelated labels, marks ordinary closures as closed and returns reopened issues to review. Only people decide to plan, ship, decline or close. Each run produces a count summary without copying issue titles or content. Manual refresh also counts new votes.
+Apply the desired status without first removing the old one. The workflow removes other status labels, keeps unrelated labels, marks ordinary closures as closed and returns reopened issues to review. Only people decide to plan, ship, decline or close. Each run builds a board with clickable issue numbers, votes and queue counts. It leaves out titles and descriptions. Manual refresh also counts new votes.

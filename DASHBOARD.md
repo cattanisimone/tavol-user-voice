@@ -1,8 +1,8 @@
 # Feedback dashboard
 
-[Send feedback](README.md) · [All open threads](https://github.com/cattanisimone/tavol-user-voice/issues?q=is%3Aissue%20is%3Aopen%20sort%3Aupdated-desc) · [Queue counts](https://github.com/cattanisimone/tavol-user-voice/actions/workflows/triage.yml) · [Triage guide](TRIAGE.md)
+[Send feedback](README.md) · [All open threads](https://github.com/cattanisimone/tavol-user-voice/issues?q=is%3Aissue%20is%3Aopen%20sort%3Aupdated-desc) · [Latest board and counts](https://github.com/cattanisimone/tavol-user-voice/actions/workflows/triage.yml) · [Triage guide](TRIAGE.md)
 
-Each link opens a live issue list. Open the latest successful workflow summary for counts at the last update. A new vote changes the ranking immediately without triggering a workflow.
+Each link opens a live issue list. Open the latest successful workflow summary for a board of open threads ranked by votes, recent resolutions and counts at the last update. A new vote changes the ranking immediately without triggering a workflow.
 
 ## Inbox
 
