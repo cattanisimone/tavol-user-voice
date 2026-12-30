@@ -1,0 +1,30 @@
+name: Feedback triage
+on:
+  push:
+    branches: [main]
+    paths: ['.github/triage.py', '.github/workflows/triage.yml', '.github/ISSUE_TEMPLATE/**']
+  issues:
+    types: [opened, reopened, closed, labeled, unlabeled]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  triage:
+    if: github.repository == 'cattanisimone/tavol-user-voice' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: feedback-${{ github.event.issue.number || 'setup' }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout: .github
+      - name: Update feedback labels and report queue sizes
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/triage.py

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+- name: Browse and vote
+  url: https://github.com/cattanisimone/tavol-user-voice/issues?q=is%3Aissue%20is%3Aopen%20sort%3Areactions-%2B1-desc
+  about: Give the original post a 👍 or add an example.
+- name: Privacy and security
+  url: https://github.com/cattanisimone/tavol-user-voice/blob/main/CONTRIBUTING.md#keep-your-data-private
+  about: Read this before sharing a screenshot. Never post a security vulnerability here.

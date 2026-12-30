@@ -1,0 +1,30 @@
+name: Share feedback
+description: Tell us what worked well or where you got stuck.
+labels:
+- feedback
+- 'status: new'
+body:
+- type: markdown
+  attributes:
+    value: '**Public on GitHub.** Use made-up data. Omit credentials, company SQL, hostnames, logs and personal details. [Already
+      reported? Vote 👍 instead.](https://github.com/cattanisimone/tavol-user-voice/issues?q=is%3Aissue%20is%3Aopen%20sort%3Areactions-%2B1-desc)'
+- type: textarea
+  id: experience
+  attributes:
+    label: What stood out while using Tavol?
+    placeholder: The connection colors help me spot production. I lose that cue when I switch tabs.
+  validations:
+    required: true
+- type: dropdown
+  id: area
+  attributes:
+    label: Area
+    options:
+    - Connections and credentials
+    - Explorer and favorites
+    - SQL editor and execution
+    - Results, filters and export
+    - Spaces, tabs and files
+    - Appearance and accessibility
+    - Install and updates
+    - Other

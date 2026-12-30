@@ -1,0 +1,52 @@
+name: Report a bug
+description: Help us reproduce something that went wrong.
+labels:
+- bug
+- 'status: new'
+body:
+- type: markdown
+  attributes:
+    value: '**Public on GitHub.** Use made-up data. Omit credentials, company SQL, hostnames, logs and personal details. [Already
+      reported? Vote 👍 instead.](https://github.com/cattanisimone/tavol-user-voice/issues?q=is%3Aissue%20is%3Aopen%20sort%3Areactions-%2B1-desc)'
+- type: textarea
+  id: steps
+  attributes:
+    label: How can we reproduce this?
+    placeholder: In the demo, open orders, sort by amount and then clear the filter.
+  validations:
+    required: true
+- type: textarea
+  id: outcome
+  attributes:
+    label: What happened, and what did you expect?
+    placeholder: The sort disappeared. I expected the amounts to stay in order.
+  validations:
+    required: true
+- type: input
+  id: version
+  attributes:
+    label: Tavol version
+    placeholder: From Tavol → About Tavol
+- type: dropdown
+  id: engine
+  attributes:
+    label: Database engine
+    options:
+    - Redshift
+    - PostgreSQL
+    - MySQL
+    - SQLite
+    - Other
+- type: dropdown
+  id: area
+  attributes:
+    label: Area
+    options:
+    - Connections and credentials
+    - Explorer and favorites
+    - SQL editor and execution
+    - Results, filters and export
+    - Spaces, tabs and files
+    - Appearance and accessibility
+    - Install and updates
+    - Other

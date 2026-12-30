@@ -1,0 +1,30 @@
+name: Suggest a feature
+description: Describe a task you wish were easier.
+labels:
+- idea
+- 'status: new'
+body:
+- type: markdown
+  attributes:
+    value: '**Public on GitHub.** Use made-up data. Omit credentials, company SQL, hostnames, logs and personal details. [Already
+      reported? Vote 👍 instead.](https://github.com/cattanisimone/tavol-user-voice/issues?q=is%3Aissue%20is%3Aopen%20sort%3Areactions-%2B1-desc)'
+- type: textarea
+  id: task
+  attributes:
+    label: What would you like to do, and why?
+    placeholder: I want to pin two columns so I can compare values while scrolling sideways.
+  validations:
+    required: true
+- type: dropdown
+  id: area
+  attributes:
+    label: Area
+    options:
+    - Connections and credentials
+    - Explorer and favorites
+    - SQL editor and execution
+    - Results, filters and export
+    - Spaces, tabs and files
+    - Appearance and accessibility
+    - Install and updates
+    - Other
